@@ -1,0 +1,13 @@
+# Build
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+
+# Local H2 database
+data/
+
+# OS
+.DS_Store

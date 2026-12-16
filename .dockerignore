@@ -1,0 +1,76 @@
+# ===================================================================
+# .dockerignore - Dateien vom Docker Build Context ausschließen
+# ===================================================================
+#
+# Diese Datei definiert, welche Dateien und Verzeichnisse beim
+# Docker-Build ignoriert werden sollen. Das reduziert die Build-Zeit
+# und die Größe des Build-Contexts.
+#
+# ===================================================================
+
+# Maven Build-Artefakte
+target/
+*.jar
+*.war
+*.ear
+
+# IDE-Dateien
+.idea/
+.vscode/
+*.iml
+*.ipr
+*.iws
+.project
+.classpath
+.settings/
+
+# OS-spezifische Dateien
+.DS_Store
+Thumbs.db
+*.tmp
+*.temp
+
+# Git-Verzeichnis
+.git/
+.gitignore
+
+# Docker-Dateien (außer Dockerfile)
+docker-compose.yml
+docker-compose.override.yml
+.dockerignore
+
+# Logs
+logs/
+*.log
+
+# Temporäre Dateien
+tmp/
+temp/
+
+# Node.js (falls Frontend hinzugefügt wird)
+node_modules/
+npm-debug.log*
+
+# Dokumentation (optional)
+README.md
+docs/
+
+# Test-Dateien (werden im Build übersprungen)
+src/test/
+
+# Backup-Dateien
+*.bak
+*.backup
+
+# ===================================================================
+# Warum .dockerignore wichtig ist:
+# ===================================================================
+#
+# 1. Reduziert Build-Context-Größe
+# 2. Verkürzt Upload-Zeit zum Docker Daemon
+# 3. Verhindert versehentliches Kopieren sensibler Daten
+# 4. Verbessert Build-Performance
+# 5. Macht Builds reproduzierbarer
+#
+# ===================================================================
+
