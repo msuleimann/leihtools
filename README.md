@@ -79,7 +79,7 @@ LeihTools is a comprehensive platform for tool rental that allows users to lend 
 
 ```bash
 # Repository klonen / Clone repository
-git clone <repository-url>
+git clone https://github.com/msuleimann/leihtools.git
 cd leihtools
 
 # Abhängigkeiten installieren / Install dependencies
@@ -94,7 +94,7 @@ mvn spring-boot:run
 ### 1. Repository klonen / Clone Repository
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/msuleimann/leihtools.git
 cd leihtools
 ```
 
@@ -415,7 +415,7 @@ PUT    /api/bookings/{id}/complete   # Buchung abschließen
 
 ```bash
 # Repository klonen / Clone repository
-git clone <repository-url>
+git clone https://github.com/msuleimann/leihtools.git
 cd leihtools
 
 # IDE öffnen / Open IDE
