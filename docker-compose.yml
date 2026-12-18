@@ -1,49 +1,16 @@
-# ===================================================================
-# Docker Compose Configuration für LeihTools
-# ===================================================================
-#
-# Diese Datei definiert die Multi-Container-Anwendung für LeihTools.
-# Design Pattern: Service Orchestration Pattern
-# - Trennt Services in separate Container
-# - Definiert Service-Dependencies
-# - Konfiguriert Netzwerk und Volumes
-#
-# ===================================================================
-
-# ===================================================================
-# SERVICES DEFINITION
-# ===================================================================
+# LeihTools is an interactive command-line application, so the container needs
+# a terminal. Start it with:
+#   docker compose run --rm leihtools
+# The H2 database file is kept in the named volume "leihtools-data".
 services:
-  leihtools-app:
-    container_name: leihtools-container
-    build:
-      context: .
-      dockerfile: Dockerfile
-    ports:
-      - "8080:8080"
+  leihtools:
+    build: .
     environment:
       - SPRING_PROFILES_ACTIVE=docker
+    stdin_open: true
+    tty: true
     volumes:
-      - /app/data  # Persist H2 database file
-    restart: unless-stopped
-# ===================================================================
-# VERWENDUNG:
-# ===================================================================
-#
-# Alle Services starten:
-# docker-compose up -d
-#
-# Logs anzeigen:
-# docker-compose logs -f leihtools-app
-#
-# Services stoppen:
-# docker-compose down
-#
-# Services mit Volumes löschen:
-# docker-compose down -v
-#
-# Einzelnen Service neu starten:
-# docker-compose restart leihtools-app
-#
-# ===================================================================
+      - leihtools-data:/app/data
 
+volumes:
+  leihtools-data:
